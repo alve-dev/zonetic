@@ -251,12 +251,19 @@ void VM::run() {
         byte    rd     = (inst >> 7)  & 0x1F;
         byte    funct3 = (inst >> 12) & 0x7;
         int32_t imm    = static_cast<int32_t>(inst) >> 20;
+        uintptr_t addr = static_cast<uintptr_t>(regs[(inst >> 15) & 0x1F]) + imm;
 
         if (funct3 == LD) {
-            uintptr_t addr = static_cast<uintptr_t>(regs[(inst >> 15) & 0x1F]) + imm;
-            int64_t   val;
+            int64_t val;
             std::memcpy(&val, &ram[addr], sizeof(int64_t));
             regs[rd] = val;
+        } else if (funct3 == LB) {
+            int8_t val = static_cast<int8_t>(ram[addr]);
+            regs[rd] = static_cast<int64_t>(val);
+        }
+        else if (funct3 == LBU) {
+            uint8_t val = static_cast<uint8_t>(ram[addr]);
+            regs[rd] = static_cast<uint64_t>(val);
         }
 
         regs[0] = 0;
@@ -272,11 +279,14 @@ void VM::run() {
         int32_t imm_4_0  = (inst >> 7)  & 0x1F;
         int32_t imm      = (imm_11_5 << 5) | imm_4_0;
         if (imm & 0x800) imm |= 0xFFFFF000;
+        uintptr_t addr = static_cast<uintptr_t>(regs[rs1]) + imm;
 
         if (funct3 == SD) {
-            uintptr_t addr = static_cast<uintptr_t>(regs[rs1]) + imm;
             int64_t   val  = regs[rs2];
             std::memcpy(&ram[addr], &val, sizeof(int64_t));
+        } else if (funct3 == SB) {
+            uint8_t val = static_cast<uint8_t>(regs[rs2] & 0xFF);
+            ram[addr] = val;
         }
 
         DISPATCH();

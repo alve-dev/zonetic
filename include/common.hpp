@@ -49,10 +49,13 @@ namespace zonvm {
     };
 
     enum F3_L : byte {
-        LD = 0x3
+        LB = 0x0,
+        LD = 0x3,
+        LBU = 0x4
     };
 
     enum F3_S: byte {
+        SB = 0x0,
         SD = 0x3
     };
 

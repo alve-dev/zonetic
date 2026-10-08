@@ -32,7 +32,7 @@ namespace zonvm {
 // ------------------------------------------------------------------
 
 static constexpr size_t RAM_SIZE    = 16ULL * 1024 * 1024;  // 16 MB
-static constexpr size_t STACK_LIMIT = 128ULL * 1024;         // 128 KB guard area
+static constexpr size_t STACK_LIMIT = 2ULL * 1024 * 1024;         // 2MB guard area
 
 // ------------------------------------------------------------------
 // Signal / exception handling for stack overflow detection
